@@ -1,10 +1,10 @@
-DEVOPS CAPSTONE PROJECT 
+# DEVOPS CAPSTONE PROJECT 
 
-231001036-Dhiyanesh S -Devops Capstone
+# 231001036-Dhiyanesh S -Devops Capstone
 
-Initial Setup 
+## Initial Setup 
 
-  1.Creating project Directory and files
+  ### 1.Creating project Directory and files
   
  ```bash
 mkdir devops-capstone
@@ -23,41 +23,41 @@ flask
   <img width="1023" height="751" alt="image" src="https://github.com/user-attachments/assets/64fdd868-d96d-4c26-bfa7-ea7bfd0ecda6" />
 
 
+---
 
-
-Question1 – Jira Project Planning
+## Question1 – Jira Project Planning
 
   Created a Scrum project named Hello DevOps.
 
   Created an Epic named Deploy Python hello app.
 
-  i)Backlog with 6 user stories
+  ###i)Backlog with 6 user stories
   <img width="1917" height="957" alt="image" src="https://github.com/user-attachments/assets/e4d645f1-ecfc-4797-874a-31880a911b16" />
 
-  ii)Board screenshot before completion
+  ###ii)Board screenshot before completion
   <img width="1905" height="1018" alt="image" src="https://github.com/user-attachments/assets/be02d8d9-a3f8-4ab8-b73d-4a4d3588227a" />
 
-  iii)After Completion
+  ###iii)After Completion
   <img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/4e5aaf71-5ab3-4758-bdf5-6d6e32c185a3" />
 
+---
 
+## Question2-Docker basics
 
-Question2-Docker basics
-
-1. Check Docker version and system information
+### 1. Check Docker version and system information
 
 ```bash
 docker --version
 docker info
 ```
 
-2.Run Nginx container
+### 2.Run Nginx container
 
 ```bash
 docker run -d --name web-test -p 8081:80 nginx:alpine
 ```
 
-3. List, inspect and access the container
+### 3. List, inspect and access the container
 
 ```bash
 docker ps
@@ -71,7 +71,7 @@ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' web
 exit
 ```
 
-4. Stop, restart and remove
+### 4. Stop, restart and remove
 
 ```bash
 docker stop web-test
@@ -81,12 +81,12 @@ docker stop web-test
 docker rm web-test
 ```
 
-5.Difference between image and container
+### 5.Difference between image and container
 
 - Docker Image: A read-only template that contains the application code, dependencies and instructions required to run an application.
 - Docker Container: A running instance of a Docker image that provides an isolated environment for executing the application.
 
-Output screenshots
+##Output screenshots
 
 <img width="1907" height="1117" alt="image" src="https://github.com/user-attachments/assets/47c71333-0611-4fe8-9506-a20b4ece19c8" />
 
@@ -101,44 +101,44 @@ Output screenshots
 
 <img width="1872" height="982" alt="image" src="https://github.com/user-attachments/assets/6e2ea63e-01c2-4fb2-836e-f85e1534e4c7" />
 
+---
 
+## Question 3 – Docker Pull
 
-Question 3 – Docker Pull
-
-1. Pull the required images - python nginx using the following comments
+### 1. Pull the required images - python nginx using the following comments
 
 ```bash
 docker pull python:3.12-slim
 docker pull nginx:alpine
 ```
 
-2. Pull Python 3.12 and compare image sizes
+### 2. Pull Python 3.12 and compare image sizes
 
 ```bash
 docker pull python:3.12
 docker images
 ```
 
-3. digest of one image and pull that image again by digest
+### 3. digest of one image and pull that image again by digest
 
-Get the digest of python:3.12-slim:
+##### Get the digest of python:3.12-slim:
 ```bash
 docker image inspect --format='{{index .RepoDigests 0}}' python:3.12-slim
 ```
-Pull the same image using its digest:
+##### Pull the same image using its digest:
 ```bash
 docker pull "$(docker image inspect --format='{{index .RepoDigests 0}}' python:3.12-slim)"
 ```
-Display the image list again:
+#### Display the image list again:
 ```bash
 docker images
 ```
 
- 4.Explain why using the latest tag in production is risky.
+ ### 4.Explain why using the latest tag in production is risky.
      Using the latest tag in production is risky because it can point to a different image version whenever a new update is released. This may introduce unexpected changes, bugs, or compatibility issues. Using a specific version tag or image digest ensures more consistent and predictable deployments.
 
 
-  Output screenshots
+## Output screenshots
 
   ->Comapring image sizes 
 
@@ -148,24 +148,24 @@ docker images
 
   <img width="1371" height="287" alt="image" src="https://github.com/user-attachments/assets/457367c0-b626-4463-821d-55d69ba32e92" />
 
+---
 
+  ## Question 4: Docker image
 
-  Question 4: Docker image
-
-1.DockerFile
+### 1.DockerFile
 
   <img width="580" height="453" alt="image" src="https://github.com/user-attachments/assets/a87f1a24-71a0-473b-b6dc-30cf8beb4860" />
 
 
-2..dockerignore
+### 2..dockerignore
        <img width="378" height="240" alt="image" src="https://github.com/user-attachments/assets/32a37a88-0cd1-4157-aecf-4f02e9a7ed20" />
 
        
-3. Build version 1
+### 3. Build version 1
   ```bash
   docker build --progress=plain -t hello-app:v1 
   ```
-4.Run and test version 1
+### 4.Run and test version 1
  ```bash
  docker run -d 
 --name hello-v1 
@@ -173,17 +173,17 @@ docker images
  hello-app:v1
  ```
 
-5.Testing curl
+### 5.Testing curl
        ```
        curl http://localhost:5000
        ```
 
- V1Screenshot
+ ### Version1 Screenshot
 
 <img width="1680" height="1081" alt="image" src="https://github.com/user-attachments/assets/981d84cb-7cc7-4df6-bc51-d57267adbb7a" />
 
 
- 6.Building version 2:
+ ### 6.Building version 2:
   ```bash
   docker run -d --name hello-v2 -p 5000:5000 hello-app:v2
   ```
@@ -198,52 +198,52 @@ docker images
       curl http://localhost:5000
 ```
 
-V2 screenshot
+### Version2 screenshot
 
 
   <img width="1670" height="1065" alt="image" src="https://github.com/user-attachments/assets/d7cf6d66-08f8-48ed-87c3-4c645538411e" />
 
-   7.Tag the v2 to Docker Hub
+  ### 7.Tag the v2 to Docker Hub
   ```bash
       docker tag hello-app:v2 dhiyanesh21/hello-app:v2
   ```
 
   
- 8. Pusing the v2 to Docker hub
+ ### 8. Pusing the v2 to Docker hub
   ```bash
       docker push dhiyanesh21/hello-app:v2
   ```
 
       
-   Tag and Push Screenshot
+   #### Tag and Push Screenshot
        <img width="1711" height="502" alt="image" src="https://github.com/user-attachments/assets/06867fb2-5815-4990-bcbd-e14bdb27fcc5" />
 
 
 
 
-Docker history 
+### Docker history 
 <img width="1240" height="387" alt="image" src="https://github.com/user-attachments/assets/949e3308-9219-49b1-87af-dee45997ffdb" />
 
 
 
 
-Docker Hub Link:
+#### Docker Hub Link:
 
 
 [Hello-app](https://hub.docker.com/r/dhiyanesh21/hello-app)
 
+---
+
+## Question 5: Docker volume 
 
 
-Question 5: Docker volume 
-
-
-1.Create a named volume
+### 1.Create a named volume
 
 ```bash
 docker volume create hello-data
 ```
 
-2.Run the application with volume
+### 2.Run the application with volume
 
 ```bash
 docker run -d \
@@ -254,7 +254,7 @@ docker run -d \
 ```
 
 
-3.Runnig the app for 5 times
+### 3.Runnig the app for 5 times
 
 ```bash
 for i in {1..5}; do curl http://localhost:5000; done
@@ -263,7 +263,7 @@ for i in {1..5}; do curl http://localhost:5000; done
 
 
 
-5.Run container using the same volume
+### 4.Run container using the same volume
 
 ```bash
 docker run -d \
@@ -273,21 +273,21 @@ docker run -d \
   hello-app:v2
 ```
 
-6.Inspect the Volume
+### 5.Inspect the Volume
 ```
 docker volume inspect hello-data
 ```
 
-7.Testing bind mount
+### 6.Testing bind mount
 ```
 echo "Hello from host machine" > host-file.txt
 docker run --rm -v "$(pwd)":/app -w /app python:3.12-slim
 cat host-file.txt
 ```
 
-8.Update the message and again run the same run command. Now we can get the updated message
+### 7.Update the message and again run the same run command. Now we can get the updated message
 
-9.Named volumes vs Bind mounts
+### 8.Named volumes vs Bind mounts
 
 
 ## Named Volumes vs Bind Mounts
@@ -305,19 +305,20 @@ cat host-file.txt
 
 
 
-Output Screenshots
+### Output Screenshots
 <img width="1640" height="1132" alt="image" src="https://github.com/user-attachments/assets/dfc505f2-7d24-4f07-975a-0320f687c16b" />
 <img width="1615" height="153" alt="image" src="https://github.com/user-attachments/assets/c544e554-348b-46d3-a7c3-aff429d3681d" />
 
+---
 
-Question 6: Docker network 
+## Question 6: Docker network 
 
-  1: Create a custom bridge network
+  ### 1: Create a custom bridge network
   ```bash
   docker network create --driver bridge hello-net
   ```
 
-  2: Run web1 without publishing ports
+  ### 2: Run web1 without publishing ports
   ```bash
   docker run -d \
   --name web1 \
@@ -325,7 +326,7 @@ Question 6: Docker network
   hello-app:v2
   ```
 
-  3: Start web2
+  ### 3: Start web2
   
   ```bash
   docker run -d \
@@ -334,14 +335,14 @@ Question 6: Docker network
   hello-app:v2
   ```
 
-   Execute the request from web2
+  #### Execute the request from web2
 
    
     ```bash
     docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
     ```
 
-  4: Test using the default bridge network
+  ### 4: Test using the default bridge network
 
   Now removing both containers and Run both containers on the default bridge
 
@@ -351,7 +352,7 @@ Question 6: Docker network
   docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
   ```
 
-  5: Inspect network and container IP addresses
+  ### 5: Inspect network and container IP addresses
 
   ```bash
   docker network inspect hello-net
@@ -360,26 +361,27 @@ Question 6: Docker network
   <img width="1780" height="1148" alt="image" src="https://github.com/user-attachments/assets/0281f05c-f3a3-48a4-b0d9-05c8ffbe56da" />
   <img width="1611" height="633" alt="image" src="https://github.com/user-attachments/assets/26998bd3-55fb-475c-8402-521c224ec2ef" />
 
+---
 
-  Question 7: Docker Compose
+  ## Question 7: Docker Compose
 
 
-  1. Creating the docker-compose.yml with two services
+  ### 1. Creating the docker-compose.yml with two services
 
      DockerCompose.yml
      
      <img width="1195" height="800" alt="image" src="https://github.com/user-attachments/assets/1a21e58f-785b-4dab-958d-3ccab2881c91" />
 
-  2. Publishing the  services on host ports 5000 and 5003
+  ### 2. Publishing the  services on host ports 5000 and 5003
 
-  3. Create .env file
+  ### 3. Create .env file
 
   ```bash
   GREETING=Hello from Docker Compose
   ```
 
 
-  4. Start, test and stop the stack
+  ### 4. Start, test and stop the stack
 
      ```bash
      docker compose up -d --build
@@ -389,7 +391,7 @@ Question 6: Docker network
      curl http://localhost:5003
      ```
 
-Output Screenshots
+#### Output Screenshots
 
 Building image
 
@@ -398,54 +400,54 @@ Building image
 
 
 
-Checking logs for the image
+#### Checking logs for the image
 
 
   <img width="1871" height="590" alt="image" src="https://github.com/user-attachments/assets/3679d5f7-cfbf-4554-8913-8c1da63838a4" />
 
+---
 
+## Question 8 : : Kubernetes on minikube
 
-Question 8 : : Kubernetes on minikube
-
-1. Start Minikube with Docker driver
+### 1. Start Minikube with Docker driver
    ```bash
    minikube start --driver=docker
    ```
 
-2.Showing the  cluster information, nodes and system pods:
+### 2.Showing the  cluster information, nodes and system pods:
    ```bash
   kubectl cluster-info
   kubectl get nodes
   kubectl get pods -A
    ```
-3. Create namespace capstone
+### 3. Create namespace capstone
    ```bash
    kubectl create namespace capstone
    kubectl config set-context --current --namespace=capstone
    ```
-4. Load hello-app:v2 into Minikube
+### 4. Load hello-app:v2 into Minikube
    ```bash
     minikube image load hello-app:v2
    ```
-5. Roles of Kubernetes components
+### 5. Roles of Kubernetes components
 - API Server: Receives and processes requests from users and other Kubernetes components.
 - Scheduler: Assigns newly created pods to suitable worker nodes.
 - etcd: Stores the cluster's configuration and state information.
 - Kubelet: Ensures containers inside pods are running as specified.
 
-ScreenShots 
+#### ScreenShots 
 <img width="1806" height="1010" alt="image" src="https://github.com/user-attachments/assets/7b407164-cd8c-4ad7-a1df-0b0358ece7ab" />
 
+---
 
+## Question 9: Kubernetes containers
 
-Question 9: Kubernetes containers
-
-1. Createing  deployment.yaml
+### 1. Createing  deployment.yaml
 
    <img width="460" height="840" alt="image" src="https://github.com/user-attachments/assets/13cb893e-fd57-4129-aaa7-1d06df8f3721" />
 
 
-2. Applying deployment and showing the  pod list
+### 2. Applying deployment and showing the  pod list
 
    ```bash
    kubectl apply -f deployment.yaml
@@ -457,23 +459,23 @@ Question 9: Kubernetes containers
    ```bash
    kubectl get pods -n capstone
    ```
-3. Create service.yaml and expose the application
+### 3. Create service.yaml and expose the application
 
    <img width="325" height="330" alt="image" src="https://github.com/user-attachments/assets/121dd618-5ff5-45b0-b85a-2d1cabc591d0" />
 
 
-4.Apply and verify service
+### 4.Apply and verify service
 
   ```bash
   kubectl apply -f service.yaml
   ```
-5.To Check and open the application:
+### 5.To Check and open the application:
   ```bash
   kubectl get services -n capstone
   minikube service hello-app-service -n capstone
   ```
 
-6. Scale to four replicas and delete one pod
+### 6. Scale to four replicas and delete one pod
 
    Scale
   ```bash
@@ -495,7 +497,9 @@ kubectl delete pod hello-app-5dfcb8f7fc-97dtr  -n capstone
 kubectl get pods -n capstone -w
   ```
 
-7. Perform rolling update and rollback
+  After deleting the pod hello-app-5dfcb8f7fc-97dtr , Kubernetes automatically created a replacement pod to maintain the required number of four replicas.
+
+### 7. Perform rolling update and rollback
 
    ```bash
    docker build -t hello-app:v3 .
@@ -503,7 +507,7 @@ kubectl get pods -n capstone -w
    kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
    ```
 
-   Check rollout status:
+  ####  Check rollout status:
 
    ```bash
    kubectl rollout status deployment/hello-app -n capstone
@@ -513,15 +517,13 @@ kubectl get pods -n capstone -w
    kubectl rollout status deployment/hello-app -n capstone
     kubectl get pods -n capstone
     kubectl rollout history deployment/hello-app -n capstone
-    ```
+  ```
+
+ScreenShots
+ <img width="1097" height="395" alt="image" src="https://github.com/user-attachments/assets/9d4b58e3-bdff-483b-9fc7-c547133243f5" />
 
 
-  ScreenShots
-
-  <img width="1097" height="395" alt="image" src="https://github.com/user-attachments/assets/9d4b58e3-bdff-483b-9fc7-c547133243f5" />
-
-
-  Scaling 
+  #### Scaling 
 
   
   <img width="1108" height="187" alt="image" src="https://github.com/user-attachments/assets/7db41d90-9005-4248-9665-074bddafb584" />
@@ -531,22 +533,25 @@ kubectl get pods -n capstone -w
 
 
 
-  Perform Rolling update
+  #### Perform Rolling update
 
 
   <img width="1915" height="1132" alt="image" src="https://github.com/user-attachments/assets/1d55340c-ba9e-4755-af1f-6dd390e882bc" />
 
 
-  App respomse
+  #### App respomse
 
 
   <img width="1847" height="1001" alt="image" src="https://github.com/user-attachments/assets/7c94de77-bc63-474d-94b5-ff9a267562ee" />
 
+---
+  ## Question 10: Kubernetes volume 
 
-  Question 10: Kubernetes volume 
+
+  
 
 
- pvc.yaml
+ <!-- pvc.yaml
   <img width="365" height="338" alt="image" src="https://github.com/user-attachments/assets/d6e2f3d7-cf81-4207-9fa2-f2db5f090911" />
 
 
@@ -556,18 +561,73 @@ configmap.yaml
   
 deployment.yaml
 
-  <img width="692" height="1145" alt="image" src="https://github.com/user-attachments/assets/3c119f89-eec0-48ae-9c90-723224efa537" />
+  <img width="692" height="1145" alt="image" src="https://github.com/user-attachments/assets/3c119f89-eec0-48ae-9c90-723224efa537" /> -->
 
 
-Question 10 : Ansible playbook
+## Question 10 : Ansible playbook
 
-1.Inventory
+### 1.Creating Inventory.ini
   
-  <img width="482" height="125" alt="image" src="https://github.com/user-attachments/assets/13cf8481-2bef-4a5f-ba4e-919512752947" />
+<img width="407" height="110" alt="image" src="https://github.com/user-attachments/assets/c13259fd-7e80-4546-8add-2fe272094db9" />
 
-  deploy.yaml
+### 2. Createing the Ansible playbook -deploy.yml
 
-  <img width="990" height="1138" alt="image" src="https://github.com/user-attachments/assets/9b22d6a0-2734-4818-afc2-b194fe7a0c5c" />
+<img width="817" height="1187" alt="image" src="https://github.com/user-attachments/assets/884f3909-25a6-442e-9fbe-594083783e99" />
+
+### 3. Variables used
+
+-image_name - hello-app
+-image_tag  - v2
+-app_port  - 5002
+-container_port -5000
+-container_name - hello-app
+
+
+### 4.Execute the playbook
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml --ask-become-pass
+```
+
+#### Test the application
+
+```
+curl http://localhost:5002/
+```
+
+<img width="1895" height="752" alt="image" src="https://github.com/user-attachments/assets/f716302a-f130-40ec-8c09-e8eaa6d0c06a" />
+
+
+###  Run the playbook again
+
+<img width="1902" height="530" alt="image" src="https://github.com/user-attachments/assets/7c4182f2-4bbe-4fb6-beeb-736a1e3bb490" />
+
+1. First Ansible playbook execution (successful deployment).
+2. Second Ansible playbook execution (changed=0).
+3. Docker container running and application response from localhost:5002
+
+
+---
+
+
+
+## Question 12: Jenkins simple pipeline
+
+Setup 
+<img width="1917" height="1146" alt="image" src="https://github.com/user-attachments/assets/032ccca9-99c5-4146-a06d-4b41735c0d1e" />
+
+
+### 1. To Install Python virtual environment support
+
+```bash
+sudo apt update
+sudo apt install -y python3-venv python3-pip
+python3 --version
+```
+
+
+
+
 
   
 
