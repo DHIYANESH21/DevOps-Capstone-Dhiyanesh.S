@@ -537,6 +537,43 @@ kubectl get pods -n capstone -w
   <img width="1915" height="1132" alt="image" src="https://github.com/user-attachments/assets/1d55340c-ba9e-4755-af1f-6dd390e882bc" />
 
 
+  App respomse
+
+
+  <img width="1847" height="1001" alt="image" src="https://github.com/user-attachments/assets/7c94de77-bc63-474d-94b5-ff9a267562ee" />
+
+
+  Question 10: Kubernetes volume 
+
+
+ pvc.yaml
+  <img width="365" height="338" alt="image" src="https://github.com/user-attachments/assets/d6e2f3d7-cf81-4207-9fa2-f2db5f090911" />
+
+
+
+configmap.yaml
+  <img width="733" height="330" alt="image" src="https://github.com/user-attachments/assets/ec566423-314a-46bf-9082-36ff4453e61f" />
+  
+deployment.yaml
+
+  <img width="692" height="1145" alt="image" src="https://github.com/user-attachments/assets/3c119f89-eec0-48ae-9c90-723224efa537" />
+
+
+Question 10 : Ansible playbook
+
+1.Inventory
+  
+  <img width="482" height="125" alt="image" src="https://github.com/user-attachments/assets/13cf8481-2bef-4a5f-ba4e-919512752947" />
+
+  deploy.yaml
+
+  <img width="990" height="1138" alt="image" src="https://github.com/user-attachments/assets/9b22d6a0-2734-4818-afc2-b194fe7a0c5c" />
+
+  
+
+
+
+
   
 
 
