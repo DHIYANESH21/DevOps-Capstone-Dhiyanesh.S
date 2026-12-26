@@ -546,25 +546,100 @@ ScreenShots
 
 ---
   ## Question 10: Kubernetes volume 
-
-
   
 
+## 1. Create a PersistentVolumeClaim
+A PersistentVolumeClaim (PVC) requests persistent storage of 1 Gi. Kubernetes automatically binds it to an available PersistentVolume.
 
- <!-- pvc.yaml
-  <img width="365" height="338" alt="image" src="https://github.com/user-attachments/assets/d6e2f3d7-cf81-4207-9fa2-f2db5f090911" />
-
-
-
-configmap.yaml
-  <img width="733" height="330" alt="image" src="https://github.com/user-attachments/assets/ec566423-314a-46bf-9082-36ff4453e61f" />
-  
-deployment.yaml
-
-  <img width="692" height="1145" alt="image" src="https://github.com/user-attachments/assets/3c119f89-eec0-48ae-9c90-723224efa537" /> -->
+```
+kubectl apply -f pvc.yaml
+kubectl get pvc
+```
 
 
-## Question 10 : Ansible playbook
+pvc.yml
+<img width="335" height="301" alt="image" src="https://github.com/user-attachments/assets/22f8d49d-a636-4a69-a811-0bca675dcc78" />
+
+
+## 2. Scale Deployment to one replica and mount PVC at /data
+
+### deployment.yml
+<img width="605" height="712" alt="image" src="https://github.com/user-attachments/assets/e0197444-7d79-4a43-bc84-5fb928461a63" />
+
+
+## 3. Make sure the application saves its count in /data
+
+```
+docker build -t hello-app:v2 .
+minikube image load hello-app:v2
+```
+The application stores its visit count in /data/count.txt. Since /data is backed by a PVC, the count remains available even when the application pod is deleted.
+
+## 4. Create a ConfigMap and mount it as read-only at /config
+
+   ### configmap.yml
+   <img width="555" height="280" alt="image" src="https://github.com/user-attachments/assets/b4a9d879-9744-4d69-88b8-c1441c97c725" />
+
+   ```bash
+   kubectl apply -f configmap.yaml
+   kubectl get configmap
+   kubectl apply -f deployment.yaml
+   kubectl get pods
+   kubectl describe pod hello-app-569b66bb78-8ndsl
+   ```
+
+<img width="891" height="252" alt="image" src="https://github.com/user-attachments/assets/527362f7-da41-4a43-99a3-b62a7da71c37" />
+
+<img width="1268" height="1098" alt="image" src="https://github.com/user-attachments/assets/b0c9ee23-d3cb-43e3-9e22-db66a886524c" />
+
+
+   A ConfigMap stores non-sensitive configuration data as key-value pairs. Here, message.txt is mounted inside /config as a read-only volume.
+
+  ## 5. Call the application and verify persistence after pod deletion
+
+  First, check the pod and start port forwarding:
+  ```
+  kubectl get pods
+  kubectl port-forward deployment/hello-app 8081:5000
+```
+
+
+<img width="1891" height="360" alt="image" src="https://github.com/user-attachments/assets/d37a294a-47da-4c11-8797-ed32734d84e4" />
+
+
+Call it sevrral times 
+```
+curl http://localhost:8081/
+curl http://localhost:8081/
+curl http://localhost:8081/
+```
+<img width="662" height="52" alt="image" src="https://github.com/user-attachments/assets/896b16f3-c66d-42b9-a1b3-3ea33e23a50a" />
+
+Delete the running pod and wait for the replacement
+
+```
+kubectl get pods -w
+```
+
+Call for the applicatio Again
+```
+curl http://localhost:8081/
+```
+
+<img width="597" height="40" alt="image" src="https://github.com/user-attachments/assets/3269c3bb-ac68-4bd8-8a01-b104c5a830ba" />
+
+The count continues from the previous value instead of restarting at 1. This demonstrates that the PVC preserves application data even after pod deletion.
+
+When the pod is deleted, Kubernetes creates a new pod. The new pod mounts the same PVC, so the previously stored count is retained.
+
+   
+
+
+
+---
+
+
+## Question 11 : Ansible playbook
 
 ### 1.Creating Inventory.ini
   
@@ -608,7 +683,6 @@ curl http://localhost:5002/
 
 
 ---
-
 
 
 ## Question 12: Jenkins simple pipeline
@@ -679,6 +753,22 @@ git add app.py
 git commit -m " Updation of new  greeting for Jenkins !"
 git push origin main
 ```
+
+## 7.The Jenkins pipeline was executed again to deploy the updated application.
+<img width="1917" height="808" alt="image" src="https://github.com/user-attachments/assets/dd675a1c-317c-4570-9d31-6882f83b0395" />
+
+
+```
+curl http://localhost:5001/
+```
+<img width="952" height="41" alt="image" src="https://github.com/user-attachments/assets/0f3d63b6-6efb-4ca8-97b0-7d67b99b99bf" />
+
+
+
+The updated greeting was displayed successfully.
+
+Jenkins automatically pulled  the updated code, ran  tests and deployed the new version of code live from GitHub succesfullly .
+
 
 
 
