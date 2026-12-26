@@ -625,6 +625,13 @@ sudo apt install -y python3-venv python3-pip
 python3 --version
 ```
 
+### Create the Flask application
+
+app.py requirements.txt Jenkinsfile test_app.py
+
+
+
+
 
 
 
