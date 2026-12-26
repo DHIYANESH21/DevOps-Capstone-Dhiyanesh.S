@@ -8,9 +8,13 @@ def client(tmp_path, monkeypatch):
     app.config["TESTING"] = True
 
     with app.test_client() as client:
-        yield client
+        yield client, tmp_path
 
 def test_home_route(client):
-    response = client.get("/")
+    flask_client, tmp_path = client
+
+    response = flask_client.get("/")
+
     assert response.status_code == 200
-    assert b"Hello from Jenkins CI/CD Pipeline!" in response.data
+    assert response.json["message"] == "Hello from Jenkins Pipeline!"
+    assert response.json["data_dir"] == str(tmp_path)
