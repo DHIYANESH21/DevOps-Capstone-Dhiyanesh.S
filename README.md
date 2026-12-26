@@ -23,7 +23,7 @@ flask
   <img width="1023" height="751" alt="image" src="https://github.com/user-attachments/assets/64fdd868-d96d-4c26-bfa7-ea7bfd0ecda6" />
 
 
-Q1 – Jira Project Planning
+Question1 – Jira Project Planning
 
   Created a Scrum project named Hello DevOps.
 
@@ -40,7 +40,7 @@ Q1 – Jira Project Planning
 
 
 
-Q2-Docker basics
+Question2-Docker basics
 
 1. Check Docker version and system information
 
@@ -98,6 +98,56 @@ Output screenshots
 <img width="1877" height="1112" alt="image" src="https://github.com/user-attachments/assets/f8a12e89-4f95-43a5-804c-32533edeec98" />
 
 <img width="1872" height="982" alt="image" src="https://github.com/user-attachments/assets/6e2ea63e-01c2-4fb2-836e-f85e1534e4c7" />
+
+
+
+Question 3 – Docker Pull
+
+1. Pull the required images - python nginx using the following comments
+
+```bash
+docker pull python:3.12-slim
+docker pull nginx:alpine
+```
+
+2. Pull Python 3.12 and compare image sizes
+
+```bash
+docker pull python:3.12
+docker images
+```
+
+3. digest of one image and pull that image again by digest
+
+Get the digest of python:3.12-slim:
+```bash
+docker image inspect --format='{{index .RepoDigests 0}}' python:3.12-slim
+```
+Pull the same image using its digest:
+```bash
+docker pull "$(docker image inspect --format='{{index .RepoDigests 0}}' python:3.12-slim)"
+```
+Display the image list again:
+```bash
+docker images
+```
+
+ 4.Explain why using the latest tag in production is risky.
+     Using the latest tag in production is risky because it can point to a different image version whenever a new update is released. This may introduce unexpected changes, bugs, or compatibility issues. Using a specific version tag or image digest ensures more consistent and predictable deployments.
+
+
+  Output screenshots
+
+  ->Comapring image sizes 
+
+  <img width="1305" height="687" alt="image" src="https://github.com/user-attachments/assets/d028c619-ef04-483a-a991-6b9c9cc9b1dd" />
+
+  ->Digest of image 
+
+  <img width="1371" height="287" alt="image" src="https://github.com/user-attachments/assets/457367c0-b626-4463-821d-55d69ba32e92" />
+
+
+
 
 
 
