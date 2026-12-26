@@ -16,5 +16,5 @@ def test_home_route(client):
     response = flask_client.get("/")
 
     assert response.status_code == 200
-    assert response.json["message"] == "Hello from Jenkins Pipeline!"
+    assert response.json["message"] == "NEW GREETING : Hello from Jenkins Pipeline! again"
     assert response.json["data_dir"] == str(tmp_path)
