@@ -1,0 +1,40 @@
+services:
+  web1:
+    build: .
+    container_name: web1
+    ports:
+      - "5000:5000"
+    volumes:
+      - hello-data:/data
+    networks:
+      - hello-net
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  web2:
+    build: .
+    container_name: web2
+    ports:
+      - "5003:5000"
+    volumes:
+      - hello-data:/data
+    networks:
+      - hello-net
+    env_file:
+      - .env
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  hello-data:
+
+networks:
+  hello-net:
+    driver: bridge
