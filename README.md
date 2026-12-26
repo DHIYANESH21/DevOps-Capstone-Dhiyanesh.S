@@ -226,10 +226,96 @@ Docker history
 
 
 
-Hub Link:
+Docker Hub Link:
 
 
 [Hello-app](https://hub.docker.com/r/dhiyanesh21/hello-app)
+
+
+
+Question 5: Docker volume 
+
+
+1.Create a named volume
+
+```bash
+docker volume create hello-data
+```
+
+2.Run the application with volume
+
+```bash
+docker run -d \
+  --name volume-test-1 \
+  -p 5000:5000 \
+  -v hello-data:/data \
+  hello-app:v2
+```
+
+
+3.Runnig the app for 5 times
+
+```bash
+for i in {1..5}; do curl http://localhost:5000; done
+```
+
+
+4.Remove the container
+```bash
+Remove the container
+```
+
+5.Run container using the same volume
+
+```bash
+docker run -d \
+  --name volume-test-2 \
+  -p 5000:5000 \
+  -v hello-data:/data \
+  hello-app:v2
+```
+
+6.Inspect the Volume
+```
+docker volume inspect hello-data
+```
+
+7.Testing bind mount
+```
+echo "Hello from host machine" > host-file.txt
+docker run --rm -v "$(pwd)":/app -w /app python:3.12-slim
+cat host-file.txt
+```
+
+8.Update the message and again run the same run command. Now we can get the updated message
+
+9.Named volumes vs Bind mounts
+
+
+## Named Volumes vs Bind Mounts
+
+| Feature | Named Volume | Bind Mount |
+|---|---|---|
+| Storage location | Managed by Docker | Host filesystem |
+| Creation | `docker volume create` | Specify host path |
+| Data persistence | Survives container deletion | Survives container deletion |
+| Accessibility | Managed through Docker | Directly accessible on host |
+| Common use | Database data, persistent application data | Development and code sharing |
+| Portability | Easier for Docker-managed storage | Depends on host directory structure |
+
+
+
+
+
+Output Screenshots
+<img width="1640" height="1132" alt="image" src="https://github.com/user-attachments/assets/dfc505f2-7d24-4f07-975a-0320f687c16b" />
+
+<img width="1615" height="153" alt="image" src="https://github.com/user-attachments/assets/c544e554-348b-46d3-a7c3-aff429d3681d" />
+
+
+
+
+
 
 
         
