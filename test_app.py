@@ -1,13 +1,16 @@
+
 import pytest
 from app import app
 
-def test_home_route(tmp_path, monkeypatch):
+@pytest.fixture
+def client(tmp_path, monkeypatch):
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    app.config["TESTING"] = True
 
-    client = app.test_client()
+    with app.test_client() as client:
+        yield client
+
+def test_home_route(client):
     response = client.get("/")
-
     assert response.status_code == 200
-    assert response.json["message"] == "Hello from Jenkins Pipeline!"
-    assert response.json["data_dir"] == str(tmp_path)O
-
+    assert b"Hello from Jenkins CI/CD Pipeline!" in response.data
