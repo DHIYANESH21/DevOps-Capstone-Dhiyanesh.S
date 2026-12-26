@@ -6,10 +6,10 @@ Initial Setup
 
   1.Creating project Directory and files
   
-    ```bash
-    mkdir devops-capstone
-    vim app.py
-    vim requirements.txt
-    ```
+ ```bash
+mkdir devops-capstone
+vim app.py
+vim requirements.txt
+```
 
      
