@@ -51,25 +51,32 @@ pipeline {
             }
         }
 
+
         stage('Verify') {
             steps {
                 sh '''
-                    for i in $(seq 1 15); do
-                        if curl -fsS http://localhost:5001/; then
-                            echo "Application is running successfully!"
-                            break
-                        fi
-                        sleep 2
-                    }
+                    for i in $(seq 1 15)
+                    do
+                        if curl -fsS http://localhost:5001/
+                    then
+                        echo "Application is running successfully!"
+                    break
+                    fi
 
-                    curl -fsS http://localhost:5001/
+                    sleep 2
+                    done
 
-                    echo $BUILD_NUMBER > version.txt
-                '''
+            echo "Application Response:"
+            curl -fsS http://localhost:5001/
 
-                archiveArtifacts artifacts: 'app.py,test_app.py,Jenkinsfile,requirements.txt,version.txt'
-            }
+            echo $BUILD_NUMBER > version.txt
+            echo "Build number: $(cat version.txt)"
+        '''
+
+        archiveArtifacts artifacts: 'app.py,test_app.py,Jenkinsfile,requirements.txt,version.txt'
+                }
         }
+
     }
 }
 
