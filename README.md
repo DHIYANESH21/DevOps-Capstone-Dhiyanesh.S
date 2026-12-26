@@ -4,7 +4,8 @@ DEVOPS CAPSTONE PROJECT
 
 Initial Setup 
 
-  1.Creating project Directory and files 
+  1.Creating project Directory and files
+  
     ```bash
     mkdir devops-capstone
     vim app.py
