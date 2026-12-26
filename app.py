@@ -9,6 +9,6 @@ def home():
     os.makedirs(data_dir, exist_ok=True)
 
     return jsonify({
-        "message": "Hello from Jenkins Pipeline!",
+        "message": "NEW GREETING : Hello from Jenkins Pipeline! again",
         "data_dir": data_dir
     })
