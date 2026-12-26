@@ -158,7 +158,9 @@ docker images
 
 2..dockerignore
        <img width="378" height="240" alt="image" src="https://github.com/user-attachments/assets/32a37a88-0cd1-4157-aecf-4f02e9a7ed20" />
-       3. Build version 1
+
+       
+3. Build version 1
   ```bash
   docker build --progress=plain -t hello-app:v1 
   ```
@@ -181,19 +183,19 @@ docker images
 
 
  6.Building version 2:
-       ```
-        docker run -d --name hello-v2 -p 5000:5000 hello-app:v2
-        ```
+  ```bash
+  docker run -d --name hello-v2 -p 5000:5000 hello-app:v2
+  ```
    Stoping the V1
-        ```
-        docker stop hello-v1
-    docker rm hello-v1
-    ```
+```bash
+   docker stop hello-v1
+  docker rm hello-v1
+  ```
  Run the V2 and checking using curl
-      ```
+  ```bash
       docker run -d -p 5000:5000 --name hello-v2 hello-app:v2
       curl http://localhost:5000
-      ```
+```
 
 V2 screenshot
 
@@ -201,13 +203,13 @@ V2 screenshot
   <img width="1670" height="1065" alt="image" src="https://github.com/user-attachments/assets/d7cf6d66-08f8-48ed-87c3-4c645538411e" />
 
    7.Tag the v2 to Docker Hub
-      ```
+  ```bash
       docker tag hello-app:v2 dhiyanesh21/hello-app:v2
-      ```
+  ```
     8. Pusing the v2 to Docker hub
-      ```
+  ```bash
       docker push dhiyanesh21/hello-app:v2
-      ```
+  ```
 
       
    Tag and Push Screenshot
