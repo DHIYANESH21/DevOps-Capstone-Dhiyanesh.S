@@ -206,7 +206,9 @@ V2 screenshot
   ```bash
       docker tag hello-app:v2 dhiyanesh21/hello-app:v2
   ```
-    8. Pusing the v2 to Docker hub
+
+  
+ 8. Pusing the v2 to Docker hub
   ```bash
       docker push dhiyanesh21/hello-app:v2
   ```
@@ -214,6 +216,20 @@ V2 screenshot
       
    Tag and Push Screenshot
        <img width="1711" height="502" alt="image" src="https://github.com/user-attachments/assets/06867fb2-5815-4990-bcbd-e14bdb27fcc5" />
+
+
+
+
+Docker history 
+<img width="1240" height="387" alt="image" src="https://github.com/user-attachments/assets/949e3308-9219-49b1-87af-dee45997ffdb" />
+
+
+
+
+Hub Link:
+
+
+[Hello-app](https://hub.docker.com/r/dhiyanesh21/hello-app)
 
 
         
