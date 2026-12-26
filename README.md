@@ -625,9 +625,52 @@ sudo apt install -y python3-venv python3-pip
 python3 --version
 ```
 
-### Create the Flask application
+### 2.Create the Flask application
 
-app.py requirements.txt Jenkinsfile test_app.py
+## app.py 
+<img width="466" height="258" alt="image" src="https://github.com/user-attachments/assets/3b320936-50e2-40f3-8f8b-9ffc38ccef6e" />
+
+
+## requirements.txt
+
+```
+Flask
+pytest
+```
+
+
+## Jenkinsfile
+<img width="915" height="1118" alt="image" src="https://github.com/user-attachments/assets/7ed5dcdb-0f9f-4cd8-8a61-c27253130ad4" />
+
+
+### 4. Create and Execute the Jenkins Pipeline Job
+A Pipeline job named DevOps-Capstone-Pipeline was created using Pipeline script from SCM.
+
+Repository: https://github.com/DHIYANESH21/DevOps-Capstone-Dhiyanesh.S.git
+
+Branch: main
+
+Script Path: Jenkinsfile
+
+
+<img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/26b87efd-0497-45db-a900-786f4029f862" />
+
+### Console Output
+
+<img width="1916" height="1065" alt="image" src="https://github.com/user-attachments/assets/dc35223f-5f80-47f2-83c8-782c5bf58743" />
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/71199478-f365-433f-b14f-030f539f6913" />
+<img width="1917" height="1091" alt="image" src="https://github.com/user-attachments/assets/983fd248-461e-4c72-bfca-72a3df352dc7" />
+<img width="1917" height="827" alt="image" src="https://github.com/user-attachments/assets/36b2ef3c-c979-4640-8845-325af069cb7a" />
+
+
+
+
+
+### 5. Final verification
+After the build succeeds, run:
+
+<img width="823" height="45" alt="image" src="https://github.com/user-attachments/assets/fe214322-deba-4370-9ff6-78efe6c0c131" />
+
 
 
 
