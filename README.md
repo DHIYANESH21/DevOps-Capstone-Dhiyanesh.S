@@ -154,7 +154,8 @@ docker images
 
 1.DockerFile
 
-  <img width="585" height="518" alt="image" src="https://github.com/user-attachments/assets/84c45b19-16b9-45b2-ac13-2bfc4ead8c08" />
+  <img width="580" height="453" alt="image" src="https://github.com/user-attachments/assets/a87f1a24-71a0-473b-b6dc-30cf8beb4860" />
+
 
 2..dockerignore
        <img width="378" height="240" alt="image" src="https://github.com/user-attachments/assets/32a37a88-0cd1-4157-aecf-4f02e9a7ed20" />
@@ -260,10 +261,7 @@ for i in {1..5}; do curl http://localhost:5000; done
 ```
 
 
-4.Remove the container
-```bash
-Remove the container
-```
+
 
 5.Run container using the same volume
 
@@ -309,8 +307,265 @@ cat host-file.txt
 
 Output Screenshots
 <img width="1640" height="1132" alt="image" src="https://github.com/user-attachments/assets/dfc505f2-7d24-4f07-975a-0320f687c16b" />
-
 <img width="1615" height="153" alt="image" src="https://github.com/user-attachments/assets/c544e554-348b-46d3-a7c3-aff429d3681d" />
+
+
+Question 6: Docker network 
+
+  1: Create a custom bridge network
+  ```bash
+  docker network create --driver bridge hello-net
+  ```
+
+  2: Run web1 without publishing ports
+  ```bash
+  docker run -d \
+  --name web1 \
+  --network hello-net \
+  hello-app:v2
+  ```
+
+  3: Start web2
+  
+  ```bash
+  docker run -d \
+  --name web2 \
+  --network hello-net \
+  hello-app:v2
+  ```
+
+   Execute the request from web2
+
+   
+    ```bash
+    docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+    ```
+
+  4: Test using the default bridge network
+
+  Now removing both containers and Run both containers on the default bridge
+
+  ```bash
+  docker run -d --name web1 hello-app:v2
+  docker run -d --name web2 hello-app:v2
+  docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+  ```
+
+  5: Inspect network and container IP addresses
+
+  ```bash
+  docker network inspect hello-net
+  ```
+  Output Screenshot
+  <img width="1780" height="1148" alt="image" src="https://github.com/user-attachments/assets/0281f05c-f3a3-48a4-b0d9-05c8ffbe56da" />
+  <img width="1611" height="633" alt="image" src="https://github.com/user-attachments/assets/26998bd3-55fb-475c-8402-521c224ec2ef" />
+
+
+  Question 7: Docker Compose
+
+
+  1. Creating the docker-compose.yml with two services
+
+     DockerCompose.yml
+     
+     <img width="1195" height="800" alt="image" src="https://github.com/user-attachments/assets/1a21e58f-785b-4dab-958d-3ccab2881c91" />
+
+  2. Publishing the  services on host ports 5000 and 5003
+
+  3. Create .env file
+
+  ```bash
+  GREETING=Hello from Docker Compose
+  ```
+
+
+  4. Start, test and stop the stack
+
+     ```bash
+     docker compose up -d --build
+     docker compose ps
+     docker compose logs
+     curl http://localhost:5000
+     curl http://localhost:5003
+     ```
+
+Output Screenshots
+
+Building image
+
+
+  <img width="1917" height="781" alt="image" src="https://github.com/user-attachments/assets/a7219b64-b4f3-4de0-a195-4a7d76058936" />
+
+
+
+Checking logs for the image
+
+
+  <img width="1871" height="590" alt="image" src="https://github.com/user-attachments/assets/3679d5f7-cfbf-4554-8913-8c1da63838a4" />
+
+
+
+Question 8 : : Kubernetes on minikube
+
+1. Start Minikube with Docker driver
+   ```bash
+   minikube start --driver=docker
+   ```
+
+2.Showing the  cluster information, nodes and system pods:
+   ```bash
+  kubectl cluster-info
+  kubectl get nodes
+  kubectl get pods -A
+   ```
+3. Create namespace capstone
+   ```bash
+   kubectl create namespace capstone
+   kubectl config set-context --current --namespace=capstone
+   ```
+4. Load hello-app:v2 into Minikube
+   ```bash
+    minikube image load hello-app:v2
+   ```
+5. Roles of Kubernetes components
+- API Server: Receives and processes requests from users and other Kubernetes components.
+- Scheduler: Assigns newly created pods to suitable worker nodes.
+- etcd: Stores the cluster's configuration and state information.
+- Kubelet: Ensures containers inside pods are running as specified.
+
+ScreenShots 
+<img width="1806" height="1010" alt="image" src="https://github.com/user-attachments/assets/7b407164-cd8c-4ad7-a1df-0b0358ece7ab" />
+
+
+
+Question 9: Kubernetes containers
+
+1. Createing  deployment.yaml
+
+   <img width="460" height="840" alt="image" src="https://github.com/user-attachments/assets/13cb893e-fd57-4129-aaa7-1d06df8f3721" />
+
+
+2. Applying deployment and showing the  pod list
+
+   ```bash
+   kubectl apply -f deployment.yaml
+   kubectl get deployments -n capstone
+   ```
+
+   To Show pods
+
+   ```bash
+   kubectl get pods -n capstone
+   ```
+3. Create service.yaml and expose the application
+
+   <img width="325" height="330" alt="image" src="https://github.com/user-attachments/assets/121dd618-5ff5-45b0-b85a-2d1cabc591d0" />
+
+
+4.Apply and verify service
+
+  ```bash
+  kubectl apply -f service.yaml
+  ```
+5.To Check and open the application:
+  ```bash
+  kubectl get services -n capstone
+  minikube service hello-app-service -n capstone
+  ```
+
+6. Scale to four replicas and delete one pod
+
+   Scale
+  ```bash
+  kubectl scale deployment hello-app --replicas=4 -n capstone
+  ```
+
+  verify
+  ```bash
+  kubectl get pods -n capstone
+  ```
+  Delete one pod
+  ```bash
+kubectl delete pod hello-app-5dfcb8f7fc-97dtr  -n capstone
+  ```
+
+  now Kubernetes automatically create a replacement:
+  
+  ```bash
+kubectl get pods -n capstone -w
+  ```
+
+7. Perform rolling update and rollback
+
+   ```bash
+   docker build -t hello-app:v3 .
+   minikube image load hello-app:v3
+   kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+   ```
+
+   Check rollout status:
+
+   ```bash
+   kubectl rollout status deployment/hello-app -n capstone
+   ```
+   Verify rollback
+   ```bash
+   kubectl rollout status deployment/hello-app -n capstone
+    kubectl get pods -n capstone
+    kubectl rollout history deployment/hello-app -n capstone
+    ```
+
+
+  ScreenShots
+
+  <img width="1097" height="395" alt="image" src="https://github.com/user-attachments/assets/9d4b58e3-bdff-483b-9fc7-c547133243f5" />
+
+
+  Scaling 
+
+  
+  <img width="1108" height="187" alt="image" src="https://github.com/user-attachments/assets/7db41d90-9005-4248-9665-074bddafb584" />
+
+
+  <img width="887" height="187" alt="image" src="https://github.com/user-attachments/assets/1e4a5007-602e-4a68-b4cc-1bcddaf68c56" />
+
+
+
+  Perform Rolling update
+
+
+  <img width="1915" height="1132" alt="image" src="https://github.com/user-attachments/assets/1d55340c-ba9e-4755-af1f-6dd390e882bc" />
+
+
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
 
 
 
