@@ -152,67 +152,65 @@ docker images
 
   Question 4: Docker image
 
-       1.DockerFile
+1.DockerFile
 
-       <img width="585" height="518" alt="image" src="https://github.com/user-attachments/assets/84c45b19-16b9-45b2-ac13-2bfc4ead8c08" />
+  <img width="585" height="518" alt="image" src="https://github.com/user-attachments/assets/84c45b19-16b9-45b2-ac13-2bfc4ead8c08" />
 
-       2..dockerignore
+2..dockerignore
        <img width="378" height="240" alt="image" src="https://github.com/user-attachments/assets/32a37a88-0cd1-4157-aecf-4f02e9a7ed20" />
-
        3. Build version 1
-       ```bash
-       docker build --progress=plain -t hello-app:v1 .
-       ```
-       4.Run and test version 1
-       ```bash
-       docker run -d 
-       --name hello-v1 
-       -p 5000:5000 
-       hello-app:v1
-       ```
+  ```bash
+  docker build --progress=plain -t hello-app:v1 
+  ```
+4.Run and test version 1
+ ```bash
+ docker run -d 
+--name hello-v1 
+ -p 5000:5000 
+ hello-app:v1
+ ```
 
-       5.Testing curl
+5.Testing curl
        ```
        curl http://localhost:5000
        ```
 
-       V1Screenshot
+ V1Screenshot
 
-       <img width="1680" height="1081" alt="image" src="https://github.com/user-attachments/assets/981d84cb-7cc7-4df6-bc51-d57267adbb7a" />
+<img width="1680" height="1081" alt="image" src="https://github.com/user-attachments/assets/981d84cb-7cc7-4df6-bc51-d57267adbb7a" />
 
 
-       6.Building version 2:
+ 6.Building version 2:
        ```
         docker run -d --name hello-v2 -p 5000:5000 hello-app:v2
         ```
-        Stoping the V1
+   Stoping the V1
         ```
         docker stop hello-v1
     docker rm hello-v1
     ```
-      Run the V2 and checking using curl
+ Run the V2 and checking using curl
       ```
       docker run -d -p 5000:5000 --name hello-v2 hello-app:v2
       curl http://localhost:5000
       ```
 
-      V2 screenshot
+V2 screenshot
 
 
-        <img width="1670" height="1065" alt="image" src="https://github.com/user-attachments/assets/d7cf6d66-08f8-48ed-87c3-4c645538411e" />
+  <img width="1670" height="1065" alt="image" src="https://github.com/user-attachments/assets/d7cf6d66-08f8-48ed-87c3-4c645538411e" />
 
-      7.Tag the v2 to Docker Hub
+   7.Tag the v2 to Docker Hub
       ```
       docker tag hello-app:v2 dhiyanesh21/hello-app:v2
       ```
-
-      8. Pusing the v2 to Docker hub
+    8. Pusing the v2 to Docker hub
       ```
       docker push dhiyanesh21/hello-app:v2
       ```
 
       
-      Tag and Push Screenshot
+   Tag and Push Screenshot
        <img width="1711" height="502" alt="image" src="https://github.com/user-attachments/assets/06867fb2-5815-4990-bcbd-e14bdb27fcc5" />
 
 
