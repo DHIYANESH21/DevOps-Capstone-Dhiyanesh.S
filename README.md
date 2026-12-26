@@ -12,6 +12,11 @@ vim app.py
 vim requirements.txt
 ```
 
+Add requirements
+```bash
+flask
+```
+
 <img width="1540" height="581" alt="image" src="https://github.com/user-attachments/assets/7e429712-b253-435f-ab86-919f8b3a3615" />
 
   app.py:
