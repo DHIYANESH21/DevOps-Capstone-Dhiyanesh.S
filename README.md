@@ -672,6 +672,15 @@ After the build succeeds, run:
 <img width="823" height="45" alt="image" src="https://github.com/user-attachments/assets/fe214322-deba-4370-9ff6-78efe6c0c131" />
 
 
+### 6 . Update the code and redeploy 
+
+```
+git add app.py
+git commit -m " Updation of new  greeting for Jenkins !"
+git push origin main
+```
+
+
 
 
 
